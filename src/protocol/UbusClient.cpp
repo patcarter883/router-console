@@ -68,6 +68,7 @@ QString statusName(Ubus::Status status)
     case Ubus::Status::NotSupported: return QStringLiteral("not supported");
     case Ubus::Status::ConnectionFailed: return QStringLiteral("connection failed");
     case Ubus::Status::TransportFailure: return QStringLiteral("transport failure");
+    case Ubus::Status::CertificateRequired: return QStringLiteral("certificate required");
     case Ubus::Status::UnknownError: break;
     }
     return QStringLiteral("unknown error");

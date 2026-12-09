@@ -1,0 +1,23 @@
+# Static-analysis rules for router-console (C++20 / Qt 6). Run with
+#   clang-tidy <file> -p build
+# or `make tidy` (build/ must be configured first). The checks favour
+# correctness and the AGENTS.md hard rules (typed protocol structs, explicit
+# ownership, no raw new) over stylistic noise that clang-format already owns.
+Checks: >
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  cppcoreguidelines-owning-memory,
+  cppcoreguidelines-pro-type-const-cast,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-emplace,
+  performance-*,
+  readability-braces-around-statements,
+  readability-const-return-type,
+  readability-non-const-parameter,
+  readability-redundant-smartptr-get,
+  readability-simplify-boolean-expr
+WarningsAsErrors: ''
+HeaderFilterRegex: 'src/.*'
+FormatStyle: file

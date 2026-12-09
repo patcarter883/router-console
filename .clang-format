@@ -1,0 +1,45 @@
+# Canonical C++/Qt style for router-console. Derived from the existing tree so a
+# reformat is close to a no-op: Allman function bodies, K&R control flow,
+# right-aligned pointers, 4-space indent, 100 columns.
+#
+# New and touched code must satisfy this. The legacy tree has not been
+# reformatted wholesale (see CONTRIBUTING.md); use `make format` on files you
+# change.
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++20
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+PointerAlignment: Right
+ReferenceAlignment: Right
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterControlStatement: Never
+  AfterClass: true
+  AfterStruct: true
+  AfterNamespace: false
+  AfterEnum: false
+  BeforeElse: false
+  BeforeCatch: false
+BreakBeforeBinaryOperators: NonAssignment
+BreakConstructorInitializers: BeforeColon
+ConstructorInitializerIndentWidth: 4
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: true
+NamespaceIndentation: None
+AccessModifierOffset: -4
+AlignAfterOpenBracket: Align
+BinPackArguments: true
+BinPackParameters: true
+SortIncludes: Never
+IncludeBlocks: Preserve
+MaxEmptyLinesToKeep: 1
+SeparateDefinitionBlocks: Leave
+SpaceBeforeCpp11BracedList: false
+FixNamespaceComments: true

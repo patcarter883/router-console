@@ -1,3 +1,42 @@
+# Build output
 build/
+build-*/
+dist/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.pdb
+*.ilk
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
 *.user
+
+# Dev VM disk (single shared instance, untracked)
 .vm/
+
+# IDE / editor / clangd
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+
+# Agent artifacts
+.openhands/
+.agents/
+.dirigent/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# OS noise
+.DS_Store
+Thumbs.db

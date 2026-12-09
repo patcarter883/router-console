@@ -122,7 +122,7 @@ int main(int argc, char *argv[])
     const QString brokenDir = QDir(scratch.path()).filePath(QStringLiteral("broken"));
     QDir().mkpath(brokenDir);
     QFile manifest(QDir(brokenDir).filePath(QStringLiteral("plugin.json")));
-    manifest.open(QIODevice::WriteOnly);
+    check(manifest.open(QIODevice::WriteOnly), QStringLiteral("manifest open"));
     manifest.write(R"({"id":"broken","title":"Broken","view":"Missing.qml",
                        "sources":[{"id":"s","transport":"ubus","object":"system","method":"board"}]})");
     manifest.close();
@@ -134,11 +134,11 @@ int main(int argc, char *argv[])
     const QString noSourceDir = QDir(scratch.path()).filePath(QStringLiteral("nosource"));
     QDir().mkpath(noSourceDir);
     QFile view(QDir(noSourceDir).filePath(QStringLiteral("View.qml")));
-    view.open(QIODevice::WriteOnly);
+    check(view.open(QIODevice::WriteOnly), QStringLiteral("view open"));
     view.write("import QtQuick\nItem {}\n");
     view.close();
     QFile emptyManifest(QDir(noSourceDir).filePath(QStringLiteral("plugin.json")));
-    emptyManifest.open(QIODevice::WriteOnly);
+    check(emptyManifest.open(QIODevice::WriteOnly), QStringLiteral("empty manifest open"));
     emptyManifest.write(R"({"id":"nosource","title":"No Source","view":"View.qml"})");
     emptyManifest.close();
 

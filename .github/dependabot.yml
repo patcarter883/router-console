@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Keep the GitHub Actions used by CI current and secure.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    labels:
+      - dependencies
+      - ci

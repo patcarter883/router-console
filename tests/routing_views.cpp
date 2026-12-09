@@ -224,7 +224,6 @@ int main(int argc, char *argv[])
         if (sections->rowCount() < 3)
             return fail(out, QStringLiteral("expected router/interface blocks in frr.conf"));
 
-        int ospfBlock = -1;
         int ospfRow = -1;
         for (int row = 0; row < sections->rowCount(); ++row) {
             const QString type = cell(sections, row, "type");
@@ -232,7 +231,6 @@ int main(int argc, char *argv[])
                 << cell(sections, row, "summary") << Qt::endl;
             if (type == QLatin1String("router ospf") && ospfRow < 0) {
                 ospfRow = row;
-                ospfBlock = row;
             }
         }
         if (ospfRow < 0)

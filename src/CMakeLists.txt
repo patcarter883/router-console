@@ -41,7 +41,7 @@ add_library(router-console-core STATIC
 )
 
 target_include_directories(router-console-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(router-console-core PUBLIC Qt6::Core Qt6::Network)
+target_link_libraries(router-console-core PUBLIC Qt6::Core Qt6::Network rc-warnings)
 
 # Dev runs execute build/router-console, so the plugin root the sources own is
 # the fallback search path (plugins/ next to the binary wins when present).
@@ -83,4 +83,5 @@ target_link_libraries(router-console PRIVATE
     router-console-core
     Qt6::Quick
     Qt6::QuickControls2
+    rc-warnings
 )
