@@ -304,3 +304,9 @@ add_test(NAME m17-aim-ui
 # evidence files on every run.
 set_tests_properties(m17-aim-ui PROPERTIES SKIP_RETURN_CODE 3 TIMEOUT 240
                      ENVIRONMENT "RC_TEST_HOST=${RC_TEST_HOST};RC_TEST_SSH_PORT=${RC_TEST_SSH_PORT};OUT_MAP=${CMAKE_BINARY_DIR}/m17-map.png;OUT_AIM=${CMAKE_BINARY_DIR}/m17-aimview.png")
+
+# The connect window must let a discovered router be used to connect, not just
+# listed. Pure QML wiring check, no router.
+add_test(NAME connect-discovered
+         COMMAND ${CMAKE_SOURCE_DIR}/tests/connect_discovered.sh ${CMAKE_SOURCE_DIR})
+set_tests_properties(connect-discovered PROPERTIES TIMEOUT 30)

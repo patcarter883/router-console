@@ -12,6 +12,10 @@ header; the body is generated.
 ## [Unreleased]
 
 ### Changed
+- Discovered routers are now usable to connect: each row in the connect
+  window's auto-discovery list has a Connect button and double-click handler
+  that start the ubus login with the discovered address:port, instead of only
+  copying the text into the Host field.
 - Adopted `.clang-format` / `.clang-tidy` and a `-DRC_WERROR=ON` warnings-as-
   errors build (`make check`); fixed the one real warning (missing
   `CertificateRequired` case in `statusName`) and two test nits.
